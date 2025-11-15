@@ -45,69 +45,25 @@ public class Cultura implements Serializable {
 
 
     public double calcularProdutividadeEstimada(double areaEstufa) {
-        double multiplicador = 0;
-        if (faseCultura.equals(faseCultura.GERMINACAO)){
-            multiplicador = 0.2;
-        }
 
-        if (faseCultura.equals(faseCultura.CRESCIMENTO)){
-            multiplicador = 0.5;
-        }
-
-        if (faseCultura.equals(faseCultura.FLORACAO)){
-            multiplicador = 0.8;
-        }
-
-        if (faseCultura.equals(faseCultura.COLHEITA)){
-            multiplicador = 1.0;
-        }
-
+        double multiplicador = switch (faseCultura){
+            case COLHEITA -> 1.0;
+            case GERMINACAO -> 0.2;
+            case CRESCIMENTO -> 0.5;
+            case FLORACAO -> 0.8;
+        };
 
         return producaoEstimativa * multiplicador * areaEstufa / 100;
     }
 
-    private void updateGrowth(FaseCultura faseCultura){
-        this.faseCultura = faseCultura;
-    }
-
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
 
     public FaseCultura getFaseCultura() {
         return faseCultura;
     }
 
-    public void setFaseCultura(FaseCultura faseCultura) {
-        this.faseCultura = faseCultura;
-    }
-
-    public Double getNecessidadeHidrica() {
-        return necessidadeHidrica;
-    }
-
-    public void setNecessidadeHidrica(Double necessidadeHidrica) {
-        this.necessidadeHidrica = necessidadeHidrica;
-    }
-
-    public Double getProducaoEstimativa() {
-        return producaoEstimativa;
-    }
-
-    public void setProducaoEstimativa(Double producaoEstimativa) {
-        this.producaoEstimativa = producaoEstimativa;
-    }
 }

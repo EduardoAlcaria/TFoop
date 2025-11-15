@@ -1,8 +1,8 @@
 package domain;
 
 public interface Controlavel {
+    boolean verificarStatus();
     void ligar();
     void desligar();
-    boolean verificarStatus();
     String getNome();
 }

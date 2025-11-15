@@ -14,8 +14,7 @@ public class Relatorio implements Serializable {
     private final Double mediaLuminosidade;
     private final List<String> alertasGerados;
 
-    public Relatorio(Estufa estufa, Double mediaTemperatura, Double mediaUmidade,
-                     Double mediaLuminosidade, List<String> alertasGerados) {
+    public Relatorio(Estufa estufa, Double mediaTemperatura, Double mediaUmidade, Double mediaLuminosidade, List<String> alertasGerados) {
         this.dataGeracao = LocalDate.now();
         this.estufa = estufa;
         this.mediaTemperatura = mediaTemperatura;

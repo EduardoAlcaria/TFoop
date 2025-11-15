@@ -3,7 +3,7 @@ package domain;
 public class SensorUmidade extends Sensor{
 
     public SensorUmidade(Double maxLim, Double minLim) {
-        super("Umidade", "%", maxLim, minLim);
+        super("Umidade", Unit.PERCENTAGE, maxLim, minLim);
     }
 
     @Override

@@ -14,7 +14,7 @@ public enum FaseCultura {
         this.getStatus = getStatus;
     }
 
-    public String getGetStatus() {
+    public String getStatus() {
         return getStatus;
     }
 }
