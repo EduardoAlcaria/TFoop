@@ -4,7 +4,7 @@ public class SensorTemperatura extends Sensor {
 
 
     public SensorTemperatura(Double maxLim, Double minLim) {
-        super("Temperatura", "°C", maxLim, minLim);
+        super("Temperatura", Unit.DEGREES, maxLim, minLim);
     }
 
     @Override

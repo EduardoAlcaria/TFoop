@@ -6,10 +6,31 @@ import services.Relatorio;
 import domain.*;
 import services.*;
 
+import java.io.File;
+
 
 public class Main {
     public static void main(String[] args) {
         try {
+
+            File sistemaSalvo = new File(Paths.SISTAMADAT.getPath());
+            if (sistemaSalvo.exists()) {
+                System.out.println("Loading saved system...\n");
+                SistemaGestaoEstufas sistemaCarregado = new SistemaGestaoEstufas();
+                sistemaCarregado.carregarSistema(Paths.SISTAMADAT.getPath());
+                sistemaCarregado.listarEstufas();
+                System.out.println("\n" + "═".repeat(60) + "\n");
+            }
+
+
+            File relatorioSalvo = new File(Paths.RELATORIOSER.getPath());
+            if (relatorioSalvo.exists()) {
+                System.out.println("Loading saved report...\n");
+                Relatorio relatorioCarregado = Relatorio.carregarSerializado(Paths.RELATORIOSER.getPath());
+                System.out.println(relatorioCarregado.gerarResumo());
+                System.out.println("\n" + "═".repeat(60) + "\n");
+            }
+
             SistemaGestaoEstufas sistema = new SistemaGestaoEstufas();
 
             Estufa estufa1 = new Estufa("North Sector - Tomatoes", 150.0, Status.ATIVA);
@@ -53,16 +74,15 @@ public class Main {
                     estufa1.calcularMediaLuminosidade(),
                     estufa1.gerarAlertas());
 
-            rel1.salvarSerializado("relatorio_estufa1.ser");
+            rel1.salvarSerializado(Paths.RELATORIOSER.getPath());
 
-            sistema.gerarRelatorioGeral("relatorio_geral.txt");
+            sistema.gerarRelatorioGeral(Paths.REALATORIOGERAL1.getPath());
 
-            sistema.salvarSistema("sistema_greengrow.dat");
+            sistema.salvarSistema(Paths.SISTAMADAT.getPath());
 
-            System.out.println("\nSystem executed successfully!");
+
 
         } catch (Exception e) {
-            System.err.println("Error: " + e.getMessage());
             e.printStackTrace();
         }
     }

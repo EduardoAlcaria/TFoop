@@ -2,7 +2,7 @@ package domain;
 
 public class SensorLuminosidade extends Sensor{
     public SensorLuminosidade(Double maxLim, Double minLim) {
-        super("Luminosidade", "lux", maxLim, minLim);
+        super("Luminosidade", Unit.Lux, maxLim, minLim);
     }
 
     @Override

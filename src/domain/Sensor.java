@@ -10,13 +10,13 @@ public abstract class Sensor implements Serializable {
     private static final AtomicInteger staticId = new AtomicInteger(1);
     protected Integer id;
     protected String type;
-    protected String unit;
+    protected Unit unit;
     protected Double anualReading;
     protected Double maxLim;
     protected Double minLim;
     protected Queue<Double> leituras;
 
-    public Sensor(String type, String unit, Double maxLim, Double minLim) {
+    public Sensor(String type, Unit unit, Double maxLim, Double minLim) {
         this.id = staticId.incrementAndGet();
         this.type = type;
         this.unit = unit;
@@ -58,62 +58,28 @@ public abstract class Sensor implements Serializable {
         return anualReading < minLim || anualReading > maxLim;
     }
 
-
     protected void adicionarAoHistorico(Double leitura) {
         leituras.add(leitura);
-    }
-
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
     }
 
     public String getType() {
         return type;
     }
 
-    public void setType(String type) {
-        this.type = type;
-    }
-
     public String getUnit() {
-        return unit;
-    }
-
-    public void setUnit(String unit) {
-        this.unit = unit;
+        return unit.getUnit();
     }
 
     public Double getAnualReading() {
         return anualReading;
     }
 
-    public void setAnualReading(Double anualReading) {
-        this.anualReading = anualReading;
-    }
-
     public Double getMaxLim() {
         return maxLim;
     }
 
-    public void setMaxLim(Double maxLim) {
-        this.maxLim = maxLim;
-    }
-
     public Double getMinLim() {
         return minLim;
-    }
-
-    public void setMinLim(Double minLim) {
-        this.minLim = minLim;
-    }
-
-    public Queue<Double> getLeituras() {
-        return leituras;
     }
 
 }

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.stream.Collectors;
+
 
 public class Estufa implements Serializable {
     private static final AtomicInteger staticID = new AtomicInteger(1);
@@ -70,7 +70,6 @@ public class Estufa implements Serializable {
             throw new IllegalArgumentException("a culture or a sensor already exists");
         }
 
-
         culturas.add(cultura);
     }
 
@@ -102,7 +101,7 @@ public class Estufa implements Serializable {
                                 s.getType(), s.getAnualReading(), s.getUnit(), s.getMaxLim());
                     }
                 })
-                .collect(Collectors.toList());
+                .toList();
     }
 
 
@@ -147,10 +146,10 @@ public class Estufa implements Serializable {
                 .filter(s -> s instanceof SensorLuminosidade)
                 .findFirst()
                 .ifPresent(sensor -> {
-                    double luz = sensor.getAnualReading();
-                    if (luz < sensor.getMinLim()) {
+
+                    if (sensor.getAnualReading() < sensor.getMinLim()) {
                         luminaria.ligar();
-                    } else if (luz > sensor.getMinLim() + 1000) {
+                    } else if (sensor.getAnualReading() > sensor.getMinLim() + 1000) {
                         luminaria.desligar();
                     }
                 });
@@ -203,54 +202,25 @@ public class Estufa implements Serializable {
     }
 
 
-
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
-    }
-
     public Integer getId() {
         return id;
     }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
 
     public String getLoc() {
         return loc;
     }
 
-    public void setLoc(String loc) {
-        this.loc = loc;
-    }
+
 
     public double getArea() {
         return area;
     }
 
-    public void setArea(double area) {
-        this.area = area;
-    }
+
 
     public List<Cultura> getCulturas() {
         return culturas;
-    }
-
-    public void setCulturas(List<Cultura> culturas) {
-        this.culturas = culturas;
-    }
-
-    public List<Sensor> getSensors() {
-        return sensors;
-    }
-
-    public void setSensors(List<Sensor> sensors) {
-        this.sensors = sensors;
     }
 }
 

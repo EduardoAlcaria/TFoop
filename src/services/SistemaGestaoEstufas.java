@@ -115,7 +115,7 @@ public class SistemaGestaoEstufas {
         }
     }
 
-    @SuppressWarnings("unchecked")
+
     public void carregarSistema(String arquivo) throws IOException, ClassNotFoundException {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(arquivo))) {
             estufas = (Map<Integer, Estufa>) ois.readObject();

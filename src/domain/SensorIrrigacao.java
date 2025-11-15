@@ -3,7 +3,7 @@ package domain;
 public class SensorIrrigacao extends Sensor{
 
     public SensorIrrigacao(Double maxLim, Double minLim) {
-        super("Irrigação", "L/h", maxLim, minLim);
+        super("Irrigação", Unit.LITERS, maxLim, minLim);
     }
 
     @Override
