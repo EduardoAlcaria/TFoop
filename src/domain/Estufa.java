@@ -8,7 +8,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 
 public class Estufa implements Serializable {
-    private static final AtomicInteger staticID = new AtomicInteger(1);
+    private static final AtomicInteger staticID = new AtomicInteger(0);
     private Integer id;
     private String loc;
     private double area;
