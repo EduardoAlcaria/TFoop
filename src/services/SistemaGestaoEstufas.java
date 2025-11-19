@@ -35,11 +35,7 @@ public class SistemaGestaoEstufas {
             System.out.println("No greenhouses registered.");
             return;
         }
-        estufas.values().forEach(e -> {
-            System.out.println(e);
-            System.out.println("Crops: " + e.getCulturas());
-            System.out.println("----------------------------------------");
-        });
+        estufas.values().forEach(System.out::println);
     }
 
     public void monitorarTodasEstufas() {
@@ -111,6 +107,7 @@ public class SistemaGestaoEstufas {
     public void salvarSistema(String arquivo) throws IOException {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(arquivo))) {
             oos.writeObject(estufas);
+            System.out.println(estufas);
             System.out.println("System saved in: " + arquivo);
         }
     }
@@ -119,6 +116,8 @@ public class SistemaGestaoEstufas {
     public void carregarSistema(String arquivo) throws IOException, ClassNotFoundException {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(arquivo))) {
             estufas = (Map<Integer, Estufa>) ois.readObject();
+            System.out.println("esufas loaded ");
+            System.out.println(estufas);
             System.out.println("System loaded from: " + arquivo);
         }
     }

@@ -6,6 +6,8 @@ import services.Relatorio;
 import domain.*;
 import services.*;
 
+import javax.swing.*;
+import java.awt.*;
 import java.io.File;
 
 
@@ -38,10 +40,10 @@ public class Main {
             estufa1.cadastrarSensor(new SensorUmidade(80.0, 60.0));
             estufa1.cadastrarSensor(new SensorLuminosidade(8000.0, 5000.0));
             estufa1.cadastrarSensor(new SensorIrrigacao(20.0, 10.0));
-            estufa1.cadastrarCultura(new Cultura("Cherry Tomato", FaseCultura.CRESCIMENTO, 15.0, 500.0));
+            estufa1.cadastrarCultura(new Cultura("Apple", FaseCultura.FLORACAO, 5.0, 300.0));
             estufa1.cadastrarCultura(new Cultura("Italian Tomato", FaseCultura.FLORACAO, 18.0, 650.0));
 
-            Estufa estufa2 = new Estufa("South Sector - Lettuce", 100.0, Status.ATIVA);
+            Estufa estufa2 = new Estufa("South Sector - feijao", 100.0, Status.ATIVA);
             estufa2.cadastrarSensor(new SensorTemperatura(22.0, 15.0));
             estufa2.cadastrarSensor(new SensorUmidade(85.0, 70.0));
             estufa2.cadastrarSensor(new SensorLuminosidade(6000.0, 3000.0));
@@ -80,7 +82,7 @@ public class Main {
 
             sistema.salvarSistema(Paths.SISTAMADAT.getPath());
 
-
+            JOptionPane.showConfirmDialog(JOptionPane.getRootFrame(), "Esse foi nosso trabalho sora");
 
         } catch (Exception e) {
             e.printStackTrace();

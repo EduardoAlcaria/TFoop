@@ -8,7 +8,7 @@ public class SensorIrrigacao extends Sensor{
 
     @Override
     public void readData() {
-        anualReading = minLim + Math.random() * (maxLim - minLim + 5) - 2.5;
+        anualReading = minLim + Math.random() * (maxLim - minLim + 5) - 2;
         anualReading = Math.max(0, anualReading);
         adicionarAoHistorico(anualReading);
     }
